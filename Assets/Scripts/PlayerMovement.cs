@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Animate()
     {
-        Animator.SetFloat("horizontal", Mathf.Abs( moveDirection.x));
+        Animator.SetFloat("horizontal", Mathf.Abs(moveDirection.x));
         Animator.SetFloat("vertical", Mathf.Abs(moveDirection.y));
     }
     public void Move()
