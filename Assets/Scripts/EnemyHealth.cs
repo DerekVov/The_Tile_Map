@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
+    public EnemyDrop EnemyDrop;
     private int maximumHealth;
     private int currentHealth;
     void Start()
@@ -12,6 +13,7 @@ public class EnemyHealth : MonoBehaviour
     public void ChangeHealth(int amount)
     {
         currentHealth = currentHealth + amount;
+        print("enemy health: " + currentHealth);
         if (currentHealth > maximumHealth)
         {
             currentHealth = maximumHealth;
@@ -24,6 +26,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth == 0)
         {
+            EnemyDrop.SpawnTileOnEnemyDeath();
             Destroy(gameObject);
         }
     }
